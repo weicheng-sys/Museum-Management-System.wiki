@@ -1,1 +1,1 @@
-[https://server.9yuntu.com/doc/StajqOJugkgW3D3WG2hYym](app界面结构)
+[app界面结构](https://server.9yuntu.com/doc/StajqOJugkgW3D3WG2hYym)
