@@ -17,6 +17,7 @@
 | 编号 | 版本 | 修改人 | 审核人 | 修改日期  | 备注  |
 | :----: | :----: | :----: | :----: | :----: | :----: |
 |  01  | 1.0  | 任蔚文 | 各组长 | 2020.4.19 | 编辑基本内容 |
+|02|1.1|任蔚文|各组长|2020.5.5|更新数据库|
 
 <br/>
 
@@ -70,50 +71,32 @@
 ### 三、数据库设计
 
 #### 3.1  博物馆信息表（museum）
-|字段|博物馆编号|博物馆名称|博物馆地点|博物馆类别|门票价格|建馆时间|开放时间|藏品数量|藏品种类|展区数量|图片|评价|评分|
-|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
-|命名|mid|mname|maddr|mtype|ticket|buildtime|opentime|cnum|ctype|enum|mimg|evaluate|grade|
-|类型|int|varchar(50)|varchar(50)|varchar(50)|varchar(50)|varchar(50)|varchar(50)|varchar(50)|varchar(50)|varchar(50)|varchar(50)|varchar(50)|varchar(50)|
+| 字段 | 博物馆编号 | 博物馆名称|图片|评价|综合评分|基本信息|其他信息|展览评分|服务评分|环境评分|
+| :--: | :--------: | :---------: | :---------: | :---------: | :---------: | :---------: |:----:|:----:|:----:|:----:|
+| 命名 |mid| mname|mimg|evaluate|grade|basic_info|other_info|grade_1|grade_2|grade_3|
+| 类型 |int| varchar(50) | text | text | double| text | text |double|double|double|
 
-#### 3.2 博物馆展览表(exhibition)
-|字段|博物馆编号|展览编号|主题|时间|介绍|
-|:----:|:----:|:----:|:----:|:----:|:----:|
-|命名|mid|eid|etheme|etime|introduce|
-|类型|int|int|varchar(50)|varchar(50)|text|
+#### 3.2 新闻表(news)
+| 字段 | 新闻编号 |  新闻标题   | 新闻内容 |  新闻图片   |  发布时间   |   发布方    |博物馆名称 |评价|爬取源|
+| :--: | :------: | :---------: | :------: | :---------: | :---------: | :---------: |:----:|:----:|:----:|
+| 命名 |   nid    |    title    | content  |    nimg     |    ntime    |  publisher  |mname|evaluation|source|
+| 类型 |   int    | varchar(50) |   text   | text | varchar(50) | varchar(50) |varchar(50) |varchar(50)|varchar(50)|
 
-#### 3.3 博物馆藏品表(collection)
-|字段|博物馆编号|藏品名称|藏品图片|年代|说明|尺寸|来源|
-|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
-|命名|mid|cname|cimg|years|explain|size|src|
-|类型|int|varchar(50)|varchar(50)|varchar(50)|varchar(50)|varchar(50)|varchar(50)|
+#### 3.3 用户表(user)
+| 字段 |    用户编号     |    密码     |    账号     |  性别   |    权限     |     简介     | 头像        |手机|
+| :--: | :---------: | :---------: | :---------: | :-----: | :---------: | :----------: | ----------- |:----:|
+| 命名 |     uid     |    upwd     |    uname    | gender  |  authority  | introduction | icon        |phone|
+| 类型 | int | varchar(50) | varchar(50) | varchar(50) | int |     text     | text |varchar(50)|
 
-#### 3.4 新闻表(news)
-|字段|新闻编号|新闻标题|新闻内容|新闻图片|发布时间|发布方|
-|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
-|命名|nid|title|content|nimg|ntime|publisher|
-|类型|int|varchar(50)|text|varchar(50)|varchar(50)|varchar(50)|
-
-#### 3.5 博物馆新闻表(m_news)
-|字段|编号|博物馆编号|新闻编号|
-|:----:|:----:|:----:|:----:|
-|命名|mn_id|mid|nid|
-|类型|int|int|int|
-
-#### 3.6 用户表(user)
-|字段|账号|密码|姓名|性别|权限|简介|头像|
-|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
-|命名|uid|upwd|uname|gender|authority|introduction|icon|
-|类型|varchar(50)|varchar(50)|varchar(50)|boolean|varchar(50)|text|varchar(50)|
-
-#### 3.7 视频表(video)
-|字段|视频编号|账号|博物馆编号|视频名|视频位置|视频介绍|
-|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
-|命名|vid|uid|mid|vname|vaddr|vinfo|
-|类型|int|varchar(50)|int|varchar(50)|varchar(50)|text|
+#### 3.4 视频表(video)
+| 字段 | 视频编号 |    账号     | 博物馆编号 |   视频名    |  视频位置   | 视频介绍 |状态|
+| :--: | :------: | :---------: | :--------: | :---------: | :---------: | :------: |:----:|
+| 命名 |   vid    |     uid     |    mid     |    vname    |    vaddr    |  vinfo   |status|
+| 类型 |   int    | int |    int     | varchar(50) |   text   |   text   |int|
 
 ### 四、子系统设计
 - uml类图
-![uml类图](https://i1.fuimg.com/716701/57af8b61e61c045a.png)
+![类图](https://i1.fuimg.com/716701/fb6467e574fdf67f.png)
 
 - app界面路由示意
 
